@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="ru">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><script src="theme.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сдал в срок — демонстрация STWOD</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#092432;--navy:#071f30;--teal:#08736d;--mint:#85eee0;--line:#cfdfdf;--paper:#f3f7f6}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{color:var(--ink)}
+header,main,footer{max-width:1200px;margin:auto;padding:22px clamp(18px,5vw,60px)}
+header,footer,nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header,footer{justify-content:space-between}
+.site-header .site-brand{color:var(--ink);font-size:1.3rem;font-weight:700;letter-spacing:-.04em;text-decoration:none}
+nav a{color:var(--ink);text-decoration:none;font-weight:650}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:var(--navy);color:#effffd;border-radius:26px;padding:clamp(28px,6vw,78px)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#071f30 31%,#071f30c9 54%,#071f3066),url('storefront-coursework.webp') right top / auto 170% no-repeat}
+.hero h1{font-size:clamp(36px,6.5vw,74px);letter-spacing:-.055em;line-height:1.02;max-width:760px;margin:0}
+.hero p{max-width:480px}
+.hero a,button{display:inline-block;background:var(--mint);border:0;color:#062d2a;border-radius:9px;padding:12px 20px;text-decoration:none;font:inherit;font-weight:750;cursor:pointer}
+main>p{max-width:720px}
+h2{font-size:clamp(26px,4vw,43px);line-height:1.1;letter-spacing:-.042em}
+main>h2{margin:54px 0 18px}
+.category{margin:26px 0 36px}
+.category>h3{font-size:1.13rem;color:var(--teal);margin:0 0 11px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:13px}
+article{display:flex;flex-direction:column;align-items:flex-start;gap:10px;background:white;border:1px solid var(--line);border-radius:16px;padding:22px;transition:border-color .16s,box-shadow .16s}
+article:hover,article:has(:focus-visible){border-color:#398d86;box-shadow:0 7px 22px #0d454314}
+article h4,article p{margin:0}
+article h4{font-size:1.2rem;line-height:1.2}
+article p{color:#46616a}
+article a{margin-top:auto;font-weight:700;text-decoration:none;background:#e2f5f1;padding:7px 13px;border-radius:8px}
+.request{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:30px;background:#e3efed;padding:clamp(18px,4vw,42px);border-radius:20px;margin:35px 0;scroll-margin-top:16px}
+.request h2{margin:0}
+form{display:grid;gap:14px}
+.fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+label{display:grid;gap:5px;font-weight:650}
+input,textarea,select{min-width:0;width:100%;font:inherit;border:1px solid #9db6b5;border-radius:8px;background:white;color:var(--ink);padding:9px 11px}
+textarea{resize:vertical}
+button{justify-self:start;background:var(--navy);color:white}
+.note{font-size:.89rem;color:#3e5c62;margin:0}
+
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+footer{border-top:1px solid var(--line);margin-top:48px}
+@media(max-width:660px){.request,.fields{grid-template-columns:1fr}.hero::before{opacity:.55}}
+
+[hidden]{display:none!important}button:disabled{opacity:.55;cursor:default}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:center;gap:clamp(24px,5vw,60px);padding:clamp(22px,5vw,56px)}
+.hero::before{background:radial-gradient(ellipse at 5% 100%,#174b58 0%,transparent 65%),repeating-linear-gradient(0deg,transparent 0 34px,#83eee015 35px 36px),repeating-linear-gradient(90deg,transparent 0 34px,#83eee015 35px 36px)}
+.hero h1{font-size:clamp(35px,5vw,67px);max-width:12ch;text-wrap:balance}
+.hero-copy>p{color:#c7dfdf;margin:20px 0 0;max-width:34ch}
+.hero-copy ul{padding:0;margin:26px 0 0;list-style:none;color:var(--mint);font-size:.9rem;display:flex;gap:8px 16px;flex-wrap:wrap}
+.hero-panel{background:#f7fbfa;color:var(--ink);border:1px solid #ffffff66;border-radius:20px;padding:clamp(17px,3vw,28px);box-shadow:0 16px 40px #0003}
+.hero-panel textarea{min-height:105px}
+.hero-panel .order-action{width:100%;background:#08736d;color:white}
+.hero-panel#account{border-top:1px solid var(--line);margin-top:20px;padding-top:17px;scroll-margin-top:16px}
+.hero-panel h2{font-size:1.1rem;margin:0 0 10px;letter-spacing:0}
+.hero-panel .account-actions{display:grid;gap:9px}
+.hero-panel #account-form{gap:8px}
+.hero-panel #account-form button,.hero-panel #vk-entry,.hero-panel #vk-unavailable{width:100%;text-align:center}
+.hero-panel #vk-entry,.hero-panel #vk-unavailable{background:#e4f2f0;color:#124d49}
+.hero-panel #account-status{font-size:.83rem;color:#3e5c62;margin:0}
+.hero-panel #account-status:empty{display:none}
+@media(max-width:800px){.hero{grid-template-columns:1fr}.hero h1{max-width:16ch}.hero-copy ul{margin-top:16px}}
+.email-actions{display:grid;gap:8px}.email-actions button[value="login"]{background:transparent;color:#124d49;border:1px solid #9db6b5}
+.site-header{display:grid;grid-template-columns:1fr auto 1fr;gap:16px}.site-header .header-account{justify-self:end;gap:16px}.header-login{background:var(--navy);color:white;padding:8px 16px;border-radius:9px}.email-actions button{scroll-margin-top:24px}@media(max-width:760px){.site-header{grid-template-columns:1fr auto}.site-header nav[aria-label="Разделы"]{grid-column:1/-1;grid-row:2}.site-header .header-account{grid-column:2;grid-row:1;gap:10px}}@media(max-width:400px){.site-header .header-account{font-size:.87rem}.header-login{padding:6px 9px}}
+
+.catalog{margin:clamp(48px,8vw,96px) 0 56px}
+.catalog>h2{margin:0 0 28px}
+.catalog .category{margin:0 0 34px}
+.catalog .category>h3{margin:0 0 13px;color:var(--ink);font-size:clamp(1.25rem,2.4vw,1.65rem);letter-spacing:-.025em}
+.catalog .services{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.catalog .category:last-child .services{grid-template-columns:repeat(3,minmax(0,1fr))}
+.catalog article{align-items:stretch;gap:12px;padding:clamp(14px,2vw,20px);background:#081f2e;border:1px solid #254958;color:#effbf9;text-align:left}
+.catalog article:hover,.catalog article:has(:focus-visible){border-color:#5bd4c4;box-shadow:0 8px 22px #081f2e25}
+.catalog article h4{font-size:1.12rem;line-height:1.25;letter-spacing:-.02em}
+.catalog article p{font-size:.95rem;line-height:1.5;color:#c4dbdd;margin-bottom:5px}
+.service-art{width:100%;max-width:260px;aspect-ratio:5/3;align-self:center;overflow:hidden;background:transparent}
+.service-art img{display:block;width:100%;height:auto;mask-image:linear-gradient(180deg,#000 0 83%,transparent 100%)}
+.catalog article a{margin-top:auto;min-height:44px;display:flex;align-items:center;justify-content:center;background:transparent;border:1px solid #5bd4c4;color:#9bf6e8;text-align:center}
+.catalog article a:hover,.catalog article a:focus-visible{background:#9bf6e8;color:#081f2e}
+@media(max-width:820px){.catalog .services,.catalog .category:last-child .services{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:440px){.catalog .services,.catalog .category:last-child .services{grid-template-columns:1fr}}
+
+.hero{grid-template-areas:"intro order";align-items:start;row-gap:24px}
+.hero-copy{grid-area:intro}
+.hero #request{grid-area:order;align-self:start;scroll-margin-top:16px}
+.hero #request h2{font-size:clamp(1.35rem,2.3vw,1.8rem);letter-spacing:-.035em;margin:0 0 16px}
+.hero #request .note{margin-top:12px}
+.hero #account{grid-area:account;margin:0;border-top:0}
+@media(max-width:800px){.hero{grid-template-areas:"intro" "order"}}
+:root{color-scheme:dark;--ink:#edf8fa;--navy:#081f2e;--teal:#8eebdf;--mint:#9bf6e8;--line:#315665;--paper:#061721;--surface:#102e3e;--muted:#b9d4db}
+body{background:radial-gradient(ellipse 850px 600px at 50% 0%,#123846 0%,transparent 78%),var(--paper)}
+.site-header{border-bottom:1px solid var(--line)}
+.site-header nav a:not(.header-login):hover{color:var(--mint)}
+.site-header .header-login{background:var(--mint);color:var(--navy)}
+.site-header .header-login:hover,.hero-panel .order-action:hover{background:#bcfff3}
+.hero{background:#0a2534;border:1px solid var(--line);box-shadow:0 22px 55px #0003}
+.hero::before{background:radial-gradient(ellipse at 2% 10%,#194958 0%,transparent 63%),repeating-linear-gradient(0deg,transparent 0 35px,#83eee015 35px 36px),repeating-linear-gradient(90deg,transparent 0 35px,#83eee015 35px 36px)}
+.hero-panel{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:none}
+.hero #account{border-top:1px solid var(--line)}
+input,textarea,select{background:#0a2331;border-color:#608693;color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#abc5cd;opacity:1}
+.hero-panel .order-action{background:var(--mint);color:var(--navy)}
+.hero-panel #account-form button,.hero-panel #vk-entry,.hero-panel #vk-unavailable,.hero-panel #account-confirm button,.hero-panel #account-logout{background:#183e4e;color:var(--mint);border:1px solid #608693}
+.hero-panel #account-form button:not(:disabled):hover,.hero-panel #vk-entry:hover,.hero-panel #account-confirm button:hover,.hero-panel #account-logout:hover{background:#204e5e}
+.hero-panel .note,.hero-panel #account-status,footer span{color:var(--muted)}
+#services,.catalog .category>h3{color:var(--ink)}
+.catalog .category>h3{padding-bottom:9px;border-bottom:1px solid var(--line)}
+.catalog article{background:var(--navy)}
+.catalog article:hover,.catalog article:has(:focus-visible){box-shadow:0 9px 24px #0004}
+main>p{color:var(--muted)}
+footer{color:var(--muted)}
+
+
+/* Feedback for hover and keyboard focus. */
+.catalog article{position:relative;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.catalog article::before{content:"";position:absolute;top:0;left:22%;right:22%;height:2px;border-radius:0 0 3px 3px;background:var(--mint);transform:scaleX(0);transition:transform .22s ease;pointer-events:none}
+.service-art img{transition:transform .3s ease}
+:where(button:not(:disabled),.header-login,#vk-entry,.catalog article a){transition:transform .16s ease,background-color .16s ease,box-shadow .16s ease}
+@media(hover:hover) and (pointer:fine){
+  .catalog article:hover{transform:perspective(700px) translateY(-8px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));box-shadow:0 14px 30px #0006}
+  .catalog article:hover::before{transform:scaleX(1)}
+  .catalog article:hover .service-art img{transform:scale(1.045)}
+  :where(button:not(:disabled),.header-login,#vk-entry,.catalog article a):hover{transform:translateY(-2px);box-shadow:0 5px 14px #0004}
+}
+:where(button:not(:disabled),.header-login,#vk-entry,.catalog article a):active{transform:scale(.97);box-shadow:none}
+@media(prefers-reduced-motion:reduce){
+  .catalog article,.catalog article::before,.service-art img,:where(button,.header-login,#vk-entry,.catalog article a){transition:none}
+  .catalog article:hover,.catalog article:hover .service-art img,:where(button,.header-login,#vk-entry,.catalog article a):is(:hover,:active){transform:none}
+}
+
+.service-art{position:relative}
+.service-art::after{content:"";position:absolute;inset:0 auto 0 -55%;width:48%;pointer-events:none;opacity:0;background:linear-gradient(90deg,transparent,#91fff394 50%,transparent);transform:skewX(-20deg)}
+@keyframes service-sweep{
+  0%{left:-55%;opacity:0}
+  16%{opacity:1}
+  78%{opacity:.85}
+  100%{left:115%;opacity:0}
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  .catalog article:hover .service-art::after{animation:service-sweep .72s ease-out both}
+  .catalog article:hover .service-art img{transform:scale(1.09)}
+}
+
+.catalog-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.catalog-heading h2{margin:0}
+#motion-toggle{background:transparent;border:1px solid #608693;color:var(--mint);font-size:.875rem;padding:7px 13px}
+#motion-toggle[aria-pressed="true"]{background:var(--mint);color:var(--navy)}
+@media(hover:hover){
+  :root[data-card-motion] .catalog article{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+  :root[data-card-motion] .catalog article:hover{transform:perspective(700px) translateY(-8px) rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg))}
+  :root[data-card-motion] .catalog article:hover .service-art::after{animation:service-sweep .72s ease-out both}
+  :root[data-card-motion] .service-art img{transition:transform .3s ease}
+  :root[data-card-motion] .catalog article:hover .service-art img{transform:scale(1.09)}
+}
+.reviews{margin:54px 0 32px;padding:clamp(20px,4vw,38px);background:var(--surface);border:1px solid var(--line);border-radius:20px}.reviews h2{margin:0 0 12px}.reviews p{color:var(--muted);margin:0 0 18px}.review-action{display:inline-block;padding:9px 15px;border:1px solid var(--teal);border-radius:9px;color:var(--mint);text-decoration:none;font-weight:700}.review-action:hover,.review-action:focus-visible{background:var(--mint);color:var(--navy)}
+
+.service-picker summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:46px;padding:9px 11px;background:#0a2331;border:1px solid #608693;border-radius:8px;color:var(--ink);font-weight:650;cursor:pointer}
+.service-picker summary::-webkit-details-marker{display:none}
+.service-picker summary::after{content:"";width:8px;height:8px;flex:0 0 8px;border:solid var(--mint);border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 3px 4px}
+.service-picker[open] summary::after{transform:rotate(225deg);margin-bottom:0}
+.picker-field-title{font-weight:650;margin-bottom:-9px}
+.service-options{display:grid;gap:3px;margin-top:7px;padding:5px;max-height:255px;overflow:auto;overscroll-behavior:contain;background:#0a2331;border:1px solid #608693;border-radius:9px}
+.service-options button{width:100%;padding:9px 11px;background:transparent;color:var(--ink);text-align:left;font-weight:550}
+.service-options button[aria-pressed="true"]{background:#23535f;color:#c7fff5}
+.service-options button:hover,.service-options button:focus-visible{background:#1b4353;color:#effffd}
+.service-options button:focus-visible{outline-offset:-3px}
+
+@media(min-width:900px){.site-header nav[aria-label="Разделы"]{transform:translateX(-18px)}}
+.hero #request-login{box-sizing:border-box;display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;padding:10px 16px;border:1px solid #547487;border-radius:6px;background:#23475b;color:#fff;font:400 16px/1.3 system-ui,sans-serif;text-align:center;text-decoration:none}
+.hero #request-login:hover,.hero #request-login:focus-visible{background:#2e586e;color:#fff}
+.review-feed:empty{display:none}.review-feed{margin:16px 0}.review-actions{display:flex;flex-wrap:wrap;gap:9px}
+
+.info-panel{margin:clamp(36px,6vw,62px) 0;padding:clamp(19px,4vw,38px);border:1px solid var(--line);border-radius:20px;background:radial-gradient(ellipse at top left,#154354,transparent 66%),var(--surface)}
+.info-heading h2{margin:0;text-wrap:balance}
+.info-heading p{color:var(--muted);max-width:65ch;margin:10px 0 0}
+.benefit-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:19px}
+.benefit-grid article{background:var(--navy);border-color:#315665;color:var(--ink);padding:18px;align-items:stretch}
+.benefit-grid article::before{content:"";width:22px;height:3px;border-radius:4px;background:var(--mint)}
+.benefit-grid h3{margin:0;line-height:1.25;font-size:1.12rem}
+.benefit-grid p{color:var(--muted);font-size:.95rem}
+.benefit-grid article a{background:transparent;padding:2px 0;color:var(--mint);align-self:start}
+.contact-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.contact-actions a,.contact-actions button{display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #608693;border-radius:9px;background:#0b2938;color:var(--mint);font:650 1rem/1.4 system-ui,sans-serif;overflow-wrap:anywhere}
+.contact-actions button{background:var(--mint);color:var(--navy);border-color:var(--mint)}
+.contact-actions a:hover{background:#23475b;color:#fff}
+.contact-actions button:hover{background:#bcfff3}
+@media(max-width:730px){.benefit-grid{grid-template-columns:1fr}}
+@media(max-width:430px){.contact-actions>*{width:100%;text-align:center}}
+
+.hero #request #request-status{margin:0;display:block;block-size:3.4em;overflow:auto;scrollbar-width:none}
+.hero #request #request-status::-webkit-scrollbar{display:none}
+#request-auth{display:grid;gap:9px}
+.request-auth-divider{display:flex;align-items:center;gap:9px;margin:0;color:var(--muted);font-size:.875rem}
+.request-auth-divider::before,.request-auth-divider::after{content:"";flex:1;border-top:1px solid var(--line)}
+#request-auth #request-vk-note{margin:5px 0 0}
+</style>
+
+<link rel="stylesheet" href="support-chat.css"><link rel="stylesheet" href="news.css"><link rel="stylesheet" href="site-background.css"><link rel="stylesheet" href="profile-ui.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="demo.css"><script src="demo-api.js"></script></head>
+<body class="site-atmosphere"><aside class="demo-notice">ДЕМОНСТРАЦИЯ STWOD · Реальные заявки, почта, оплата и персональные данные не используются.</aside>
+<header class="site-header"><a class="site-brand" href="index.html"><img class="brand-mark" src="brand-mark.webp" width="34" height="34" alt=""><span>Сдал в срок</span></a><nav aria-label="Разделы"><a href="how-to-order.html">Как заказать</a><a href="#news">Новости</a><a href="#reviews">Отзывы</a><a href="orders.html">Мои заказы</a></nav><nav class="header-account" aria-label="Аккаунт"><a href="account.html?view=register">Регистрация</a><a class="header-login" href="account.html?view=login">Войти</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="hero-title">
+<div class="hero-copy">
+<h1 id="hero-title">Помощь с учебными проектами</h1>
+<p>Разберём методичку, проверим оформление и поможем разобраться в учебной теме. Попробуйте демонстрацию кабинета.</p>
+<ul><li>По твоей методичке</li><li>Правки по условиям гарантии</li></ul>
+<div class="draft-dimensions" aria-hidden="true"><span class="draft-size-line"></span></div>
+</div>
+<section id="request" class="hero-panel" aria-labelledby="request-title"><h2 id="request-title">Оставить заявку</h2><form id="request-form">
+<label>Вид работы<select name="service" required><option value="">Выбери услугу</option><option value="coursework" selected>Курсовые работы</option><option value="thesis">Дипломные работы и ВКР</option><option value="tests">Контрольные и самостоятельные</option><option value="essays">Рефераты, доклады и эссе</option><option value="practical">Отчёты по практике</option><option value="lab">Практические и лабораторные</option><option value="calculations">Решение задач и расчёты</option><option value="cad">Чертежи и схемы</option><option value="presentations">Презентации к защите</option><option value="consultations">Консультации и подготовка к защите</option><option value="spreadsheets">Таблицы и расчёты в Excel</option><option value="other">Другое</option></select></label>
+<div class="fields"><label>Тема<input name="topic" maxlength="150" placeholder="Например, расчёт редуктора" required></label><label>Желаемый срок<input name="deadline" type="date"></label></div>
+<label>Требования к работе<textarea name="details" rows="4" maxlength="4000" placeholder="Что нужно сделать, в каком формате и по какой методичке?" required></textarea></label>
+<button class="order-action" type="submit">Отправить заявку</button>
+<p class="note" role="status" id="request-status">После отправки откроется переписка по заказу.</p></form><div id="request-auth"><p class="request-auth-divider">или</p><label>Демо-роль<select id="request-email"><option value="client">Демо-клиент</option><option value="manager">Демо-менеджер</option></select></label><a id="request-login" href="account.html?view=login">Продолжить в демо</a><div id="request-vk-option"><button class="vk-id-button" id="request-vk" type="button" aria-describedby="request-vk-note" disabled><span class="vk-id-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.75 18.5C6.72 18.5 3.28 14.37 3.14 7.5h3.02c.1 5.04 2.33 7.18 4.1 7.62V7.5h2.85v4.35c1.75-.19 3.59-2.17 4.21-4.35h2.85a8.36 8.36 0 0 1-3.88 5.48 8.65 8.65 0 0 1 4.52 5.52h-3.13c-.68-2.09-2.37-3.71-4.57-3.93v3.93z"/></svg></span><span>Войти с VK ID</span></button><p class="note" id="request-vk-note">Подключим позже</p></div></div></section>
+
+</section><section class="catalog" aria-labelledby="services"><div class="catalog-heading"><h2 id="services">Услуги</h2><button id="motion-toggle" type="button" aria-pressed="false" hidden>Анимация карточек</button></div>
+<section class="category"><h3>Письменные работы</h3><div class="services"><article><h4>Курсовые работы</h4><div class="service-art"><img src="storefront-coursework.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254"></div><p>Проверка расчётов и оформления вашего черновика по методичке.</p><a href="#request" data-service="coursework" aria-label="Выбрать консультацию: Курсовые работы">Выбрать</a></article>
+<article><h4>Дипломные работы и ВКР</h4><div class="service-art"><img src="storefront-thesis.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254"></div><p>Консультации, проверка расчётов, чертежей и оформления.</p><a href="#request" data-service="thesis" aria-label="Выбрать консультацию: Дипломные работы и ВКР">Выбрать</a></article>
+<article><h4>Контрольные и самостоятельные</h4><div class="service-art"><img src="storefront-tests.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254"></div><p>Разбор примеров, проверка собственного решения и пояснения.</p><a href="#request" data-service="tests" aria-label="Выбрать консультацию: Контрольные и самостоятельные">Выбрать</a></article>
+<article><h4>Рефераты, доклады и эссе</h4><div class="service-art"><img src="storefront-essays.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254"></div><p>Структура, материалы по теме и требования к оформлению.</p><a href="#request" data-service="essays" aria-label="Выбрать консультацию: Рефераты, доклады и эссе">Выбрать</a></article></div></section>
+<section class="category"><h3>Практика и расчёты</h3><div class="services"><article><h4>Отчёты по практике</h4><div class="service-art"><img src="storefront-practical.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254"></div><p>Проверка структуры и оформления собственного отчёта.</p><a href="#request" data-service="practical" aria-label="Выбрать консультацию: Отчёты по практике">Выбрать</a></article>
+<article><h4>Практические и лабораторные</h4><div class="service-art"><img src="storefront-laboratory.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254"></div><p>Обработка результатов, расчёты и оформление отчёта.</p><a href="#request" data-service="lab" aria-label="Выбрать консультацию: Практические и лабораторные">Выбрать</a></article>
+<article><h4>Решение задач и расчёты</h4><div class="service-art service-art-wide"><img src="storefront-calculations.webp" alt="" loading="lazy" decoding="async"></div><p>Разбор исходных данных, методов решения и проверка результатов.</p><a href="#request" data-service="calculations" aria-label="Выбрать консультацию: Решение задач и расчёты">Выбрать</a></article>
+<article><h4>Таблицы и расчёты в Excel</h4><div class="service-art"><img src="storefront-spreadsheets.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254"></div><p>Формулы, сводные таблицы и оформление исходных данных.</p><a href="#request" data-service="spreadsheets" aria-label="Выбрать консультацию: Таблицы и расчёты в Excel">Выбрать</a></article></div></section>
+<section class="category"><h3>Чертежи и защита</h3><div class="services"><article><h4>Чертежи и схемы</h4><div class="service-art"><img src="storefront-cad.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254"></div><p>Разбор и проверка ваших чертежей в КОМПАС-3D и AutoCAD.</p><a href="#request" data-service="cad" aria-label="Выбрать консультацию: Чертежи и схемы">Выбрать</a></article>
+<article><h4>Презентации к защите</h4><div class="service-art"><img src="storefront-presentations.webp" alt="" loading="lazy" decoding="async" width="1254" height="1254"></div><p>Слайды по материалам проекта и требованиям к защите.</p><a href="#request" data-service="presentations" aria-label="Выбрать консультацию: Презентации к защите">Выбрать</a></article>
+<article><h4>Консультации и подготовка к защите</h4><div class="service-art service-art-wide"><img src="storefront-consultations.webp" alt="" loading="lazy" decoding="async"></div><p>Разберём проект и подготовим ответы на вопросы по работе.</p><a href="#request" data-service="consultations" aria-label="Выбрать консультацию: Консультации и подготовка к защите">Выбрать</a></article></div></section></section>
+
+
+<script src="storefront-inline-2.js"></script>
+<section class="info-panel benefits" aria-labelledby="benefits">
+<div class="info-heading"><h2 id="benefits">Почему выбирают «Сдал в срок»</h2></div>
+<div class="benefit-grid">
+<article><h3>Стоимость и срок заранее</h3><p>До оплаты фиксируем объём, форматы файлов, цену и дату готовности.</p></article>
+<article><h3>Переписка по заказу</h3><p>Требования и детали обсуждаем с исполнителем в чате. История остаётся в «Моих заказах».</p></article>
+<article><h3>Правки по заданию</h3><p>В демонстрации можно посмотреть историю согласований.</p><a href="how-to-order.html#revisions">Условия правок</a></article>
+</div>
+</section>
+<section class="news" aria-labelledby="news">
+<div class="news-heading"><h2 id="news">Новости</h2></div>
+<p class="news-status" role="status">Демонстрационная лента. Реальные публикации не загружаются.</p>
+<div class="news-grid"></div>
+</section>
+<section class="reviews" aria-labelledby="reviews">
+<h2 id="reviews">Отзывы о работе</h2>
+<div class="review-feed" id="review-feed"><p>Реальные отзывы и контакты не публикуются в демонстрационной версии.</p></div>
+<div class="review-actions">
+
+</div>
+</section>
+<section class="info-panel contact-panel" aria-labelledby="support">
+<div class="info-heading"><h2 id="support">Поддержка</h2><p>Задайте вопрос демонстрационному помощнику. Если заказ уже оформлен, продолжите разговор в разделе <a href="orders.html">«Мои заказы»</a>.</p></div>
+<div class="contact-actions">
+<button type="button" data-open-support>Открыть чат</button>
+
+
+</div>
+</section>
+</main>
+<footer class="site-footer" id="site-footer"><a class="footer-brand" href="#top"><img class="brand-mark" src="brand-mark.webp" width="34" height="34" alt=""><span>Сдал в срок</span></a><div class="footer-credit">Designed by <strong>STWOD</strong></div></footer>
+<script src="support-chat.js" defer></script></body>
+</html>
+

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ru">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><script src="theme.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мои заказы — Сдал в срок</title>
+<style>
+:root{color-scheme:dark;background:#061721;color:#edf8fa;font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0}a{color:#9bf6e8;text-decoration:none}a:hover{color:#d4fff8}
+header,main{width:min(100% - 32px,1120px);margin:auto}
+header{padding:22px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.orders-header-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;min-width:0;margin-left:auto}
+.orders-header-actions .theme-toggle{margin-left:0}
+@media(max-width:460px){
+  header{flex-wrap:wrap}
+  .orders-header-actions .profile-link-name{max-width:8ch}
+}
+.site-brand{color:#edf8fa;font-size:1.3rem;font-weight:700;letter-spacing:-.04em;text-decoration:none}
+main{display:grid;grid-template-columns:minmax(220px,1fr) minmax(0,2.5fr);gap:14px;padding-bottom:32px}
+section{min-width:0;background:#102e3e;border:1px solid #315665;border-radius:16px;padding:clamp(14px,3vw,24px)}
+h1,h2,p{margin:0 0 12px;overflow-wrap:anywhere}h1,h2{line-height:1.2}
+#order-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+#order-list a{display:block;border:1px solid #315665;border-radius:8px;padding:9px 12px;text-decoration:none;overflow-wrap:anywhere}
+#order-list a[aria-current]{background:#1f4f5d;border-color:#79d8cb;color:#efffff}
+#order-list small,#metadata,time{display:block;color:#b9d4db;font-size:.85rem}
+#messages{display:grid;gap:10px;align-content:start;height:clamp(240px,46vh,500px);overflow:auto;margin:10px 0;padding:10px 3px}
+.bubble{max-width:min(90%,580px);padding:10px 13px;border-radius:12px 12px 12px 3px;background:#0a2331;justify-self:start;white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.own{justify-self:end;background:#235668;border-radius:12px 12px 3px 12px}
+.bubble strong{display:block;font-size:.85rem;color:#bcece6;margin-bottom:3px}
+.bubble time{margin-top:4px}
+form{display:grid;gap:7px}
+textarea,button{font:inherit;border-radius:9px;padding:9px 13px}
+textarea{background:#0a2331;color:inherit;border:1px solid #608693;resize:vertical}
+button{justify-self:end;border:0;background:#9bf6e8;color:#081f2e;font-weight:750;cursor:pointer}
+#order-tools{margin:12px 0;display:grid;gap:6px}#order-tools input,#order-tools select,#manager-status select{width:100%;padding:8px;color:inherit;background:var(--panel,#123748);border:1px solid #416372;border-radius:8px}#manager-status{margin:10px 0;display:grid;gap:6px}#order-count{font-size:.875rem;margin:0;color:inherit}button:disabled{opacity:.6}#notice:empty{display:none}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid #9bf6e8;outline-offset:3px}
+@media(max-width:670px){main{grid-template-columns:1fr}#order-list{max-height:160px;overflow:auto}}
+</style>
+<link rel="stylesheet" href="site-background.css"><link rel="stylesheet" href="profile-ui.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="demo.css"><script src="demo-api.js"></script></head>
+<body class="site-atmosphere"><aside class="demo-notice">ДЕМОНСТРАЦИЯ STWOD · Реальные заявки, почта, оплата и персональные данные не используются.</aside>
+<header><a class="site-brand" href="index.html"><img class="brand-mark" src="brand-mark.webp" width="34" height="34" alt=""><span>Сдал в срок</span></a><div class="orders-header-actions"><a id="orders-profile" href="account.html?view=cabinet">Личный кабинет</a></div></header>
+<main>
+<section aria-labelledby="orders-heading">
+<h1 id="orders-heading">Мои заказы</h1>
+<div id="order-tools" hidden><label for="order-search">Поиск заявки</label><input id="order-search" placeholder="Тема или вид услуги" maxlength="150"><label for="order-filter">Статус</label><select id="order-filter"><option value="">Все</option><option value="new">Новые</option><option value="in_progress">В работе</option><option value="completed">Завершённые</option><option value="cancelled">Отменённые</option></select><p id="order-count" role="status"></p></div>
+<ul id="order-list"></ul>
+<p id="list-status" role="status"></p>
+<a id="login" href="account.html?view=login" hidden>Войти в аккаунт</a>
+<a id="new-order" href="index.html#request" hidden>Оставить заявку</a>
+</section>
+<section aria-labelledby="dialog-heading">
+<h2 id="dialog-heading">Переписка по заказу</h2>
+<form id="manager-status" hidden><label for="status-value">Изменить статус</label><select id="status-value"><option value="new">Новая</option><option value="in_progress">В работе</option><option value="completed">Завершена</option><option value="cancelled">Отменена</option></select><button type="submit">Сохранить статус</button></form>
+<p id="metadata">Выберите заказ, чтобы открыть переписку.</p>
+<div id="messages" role="log" aria-label="Сообщения" tabindex="0" hidden></div>
+<form id="reply" hidden>
+<label for="message">Сообщение</label>
+<textarea name="message" id="message" rows="2" maxlength="4000" required></textarea>
+<button>Отправить</button>
+</form>
+<p id="notice" role="status"></p>
+</section>
+</main>
+<script type="module" src="orders-inline-1.js"></script>
+</body>
+</html>

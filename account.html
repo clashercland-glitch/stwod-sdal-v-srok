@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"><meta name="referrer" content="no-referrer"><script src="theme.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Аккаунт — Сдал в срок</title>
+<style>
+:root{color-scheme:dark;background:#061721;color:#edf8fa;font:16px/1.55 system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#143947,transparent 70%);min-height:100vh}
+a{color:#9bf6e8;text-decoration:none}
+a:hover{color:#d4fff8}
+header{box-sizing:border-box;max-width:1200px;margin:auto;padding:22px clamp(18px,5vw,60px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+header a{color:#edf8fa;font-size:1.3rem;font-weight:700;letter-spacing:-.04em}
+main{width:min(100% - 32px,520px);margin:auto}
+main{background:#102e3e;border:1px solid #315665;border-radius:22px;padding:clamp(20px,5vw,38px);margin-bottom:40px}
+h1{margin:0 0 12px;line-height:1.12;font-size:clamp(1.8rem,6vw,2.6rem)}
+p{color:#b9d4db;margin:0 0 18px;overflow-wrap:anywhere}
+form,label,nav{display:grid;gap:10px}nav{margin-top:20px;justify-items:start}
+input,button,.action{width:100%;min-height:46px;padding:10px 13px;border:1px solid #608693;border-radius:9px;font:inherit}
+input{background:#0a2331;color:inherit}
+button,.action{background:#9bf6e8;color:#081f2e;font-weight:750;text-align:center;text-decoration:none;cursor:pointer}
+.action:hover{background:#bcfff3;color:#081f2e}
+button:disabled{opacity:.5;cursor:default}
+.secondary{display:block;margin-top:10px;background:#183e4e;color:#9bf6e8}
+.account-cabinet{width:min(100% - 36px,940px);padding:0;border:0;background:transparent}
+.account-cabinet #title{margin:12px 0 20px;font-size:clamp(2rem,5vw,2.8rem);letter-spacing:-.04em}
+.account-cabinet #intro:empty{display:none}
+.profile-banner{display:flex;align-items:center;gap:18px;padding:clamp(17px,4vw,30px);margin-bottom:14px;border:1px solid #416372;border-radius:20px;background:radial-gradient(ellipse at 3% 5%,#1b4b59,transparent 70%),#102e3e}
+.profile-banner h2,.cabinet-card h2{margin:0;line-height:1.2}
+.profile-banner h2{font-size:clamp(1.35rem,4vw,2rem);overflow-wrap:anywhere}
+.profile-banner #identity{margin:5px 0 0}
+.profile-banner .profile-avatar{width:clamp(58px,9vw,82px);height:clamp(58px,9vw,82px);border-color:#86d7cd;font-size:1.5rem}
+.cabinet-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start}
+.cabinet-card{min-width:0;padding:clamp(16px,3vw,25px);border:1px solid #315665;border-radius:16px;background:#102e3e}
+.cabinet-card h2{font-size:1.2rem;margin-bottom:16px}
+.cabinet-actions{display:grid;gap:10px}
+.cabinet-actions .action{display:flex;align-items:center;justify-content:center;margin:0}
+.cabinet-session{margin-top:18px;padding-top:13px;border-top:1px solid #315665}
+.profile-form{gap:13px}
+.profile-photo{display:flex;align-items:center;gap:12px}
+.profile-photo label{min-width:0;flex:1}
+.profile-photo input{padding:6px;min-height:0}
+.profile-photo input::file-selector-button{padding:5px 7px;background:#183e4e;border:1px solid #608693;border-radius:5px;color:#9bf6e8;margin-right:5px}
+.profile-remove{width:auto;justify-self:start;min-height:0;padding:4px 0;background:transparent;color:#9bf6e8;border:0;font-weight:500}
+.profile-save{width:auto;justify-self:start;padding-inline:20px}
+@media(max-width:635px){.cabinet-grid{grid-template-columns:1fr}.profile-save{width:100%;justify-self:stretch}.profile-banner{gap:12px}}
+#profile-status{margin:0}#profile-status:empty{display:none}
+#logout{width:auto;min-height:44px;background:transparent;color:#c4dbdd;border-color:#608693;font-weight:550}
+#logout:hover{background:#183e4e;color:#edf8fa}
+#vk-note{font-size:.875rem;margin:5px 0 0}
+#auth-separator{display:flex;align-items:center;gap:12px;margin:16px 0;color:#b9d4db;font-size:.875rem}
+#auth-separator::before,#auth-separator::after{content:"";flex:1;border-top:1px solid #416372}
+#registration-consent input{width:auto;margin:0 6px 0 0;vertical-align:middle;accent-color:#21b9ad}#registration-consent span{line-height:1.55}.captcha{min-width:0;margin:4px 0;border:1px solid #416372;border-radius:10px;padding:10px 12px}
+.captcha legend{padding:0 4px;color:#b9d4db;font-size:.9rem}
+.captcha-row{display:flex;align-items:end;gap:9px}
+.captcha-row label{flex:1;min-width:0}
+.captcha-row button{width:auto;background:#183e4e;color:#9bf6e8;font-weight:550}
+#status:empty{display:none}#status{margin-top:15px;margin-bottom:0}
+.local-code{margin:0;padding:10px 13px;border:1px solid #608693;border-radius:9px;background:#183e4e;color:#edf8fa}
+.local-code output{color:#9bf6e8;font-size:1.2em;font-weight:700;letter-spacing:.12em}
+:focus-visible{outline:2px solid #9bf6e8;outline-offset:3px}
+[hidden]{display:none!important}
+</style>
+
+<link rel="stylesheet" href="site-background.css"><link rel="stylesheet" href="profile-ui.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="demo.css"><script src="demo-api.js"></script></head>
+<body class="site-atmosphere"><aside class="demo-notice">ДЕМОНСТРАЦИЯ STWOD · Реальные заявки, почта, оплата и персональные данные не используются.</aside>
+<header><a class="brand" href="index.html"><img class="brand-mark" src="brand-mark.webp" width="34" height="34" alt=""><span>Сдал в срок</span></a></header>
+<main>
+<h1 id="title">Аккаунт</h1>
+<p id="intro"></p>
+<div id="vk-option" hidden>
+<button class="vk-id-button" id="vk" type="button" aria-describedby="vk-note" disabled><span class="vk-id-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12.75 18.5C6.72 18.5 3.28 14.37 3.14 7.5h3.02c.1 5.04 2.33 7.18 4.1 7.62V7.5h2.85v4.35c1.75-.19 3.59-2.17 4.21-4.35h2.85a8.36 8.36 0 0 1-3.88 5.48 8.65 8.65 0 0 1 4.52 5.52h-3.13c-.68-2.09-2.37-3.71-4.57-3.93v3.93z"/></svg></span><span>Войти с VK ID</span></button>
+<p id="vk-note">Подключим позже</p>
+</div>
+<div id="auth-separator" hidden>или</div>
+<form id="email-form" hidden>
+<label>Демо-роль<select name="email" required><option value="client">Клиент</option><option value="manager">Менеджер</option></select></label>
+<label>Демо-пароль<input name="password" type="text" value="STWOD-DEMO-ONLY" readonly required></label>
+<fieldset id="registration-captcha" class="captcha" hidden disabled>
+<legend>Проверка от спама</legend>
+<input name="captcha" type="hidden">
+<div class="captcha-row"><label><span id="captcha-question">Загружаем пример…</span><input name="captchaAnswer" inputmode="numeric" autocomplete="off" pattern="[0-9]{1,2}" maxlength="2" required></label><button id="captcha-refresh" type="button">Другой пример</button></div>
+</fieldset>
+<label id="registration-consent" hidden><span><input name="privacyAccepted" type="checkbox" value="yes" disabled> Понимаю, что это демонстрация и реальные данные вводить не нужно. <a href="privacy.html" target="_blank" rel="noopener noreferrer">Политика конфиденциальности</a></span></label>
+<button type="submit">Войти</button>
+</form>
+<form id="code-form" hidden>
+<p id="local-code" class="local-code" hidden>Тестовый код <output id="local-code-value" aria-label="Тестовый код"></output></p>
+<label>Демо-код<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+<button type="submit">Подтвердить код</button>
+<a href="account.html?view=register">Запросить новый код</a>
+</form>
+<form id="confirmation" method="post" action="api/account/confirm" hidden>
+<input type="hidden" name="token"><button>Подтвердить</button>
+</form>
+<div id="cabinet" hidden>
+<div class="profile-banner">
+<div class="profile-preview" aria-hidden="true"></div>
+<div><h2 id="profile-name">Ваш профиль</h2><p id="identity"></p></div>
+</div>
+<div class="cabinet-grid">
+<section class="cabinet-card" aria-labelledby="profile-settings">
+<h2 id="profile-settings">Настройки профиля</h2>
+<form class="profile-form" id="profile-form">
+<label>Имя в профиле<input name="displayName" autocomplete="nickname" maxlength="40" placeholder="Как к вам обращаться?" required></label>
+<div class="profile-photo">
+<label>Фото профиля (загрузка отключена в демо)<input type="file" name="photo" disabled accept="image/jpeg,image/png,image/webp"></label>
+</div>
+<button type="button" class="profile-remove" hidden>Убрать фото</button>
+<button class="profile-save" type="submit">Сохранить профиль</button>
+<p id="profile-status" role="status"></p>
+</form>
+</section>
+<section class="cabinet-card" aria-labelledby="cabinet-orders">
+<h2 id="cabinet-orders">Заказы и переписка</h2>
+<div class="cabinet-actions">
+<a class="action" href="orders.html">Мои заказы</a>
+<a class="action secondary" id="manager-orders" href="orders.html?view=manager" hidden>Заявки клиентов</a>
+<a class="action secondary" id="order-draft" href="index.html#request" hidden>Вернуться к заявке</a>
+</div>
+<div class="cabinet-session">
+<button type="button" id="logout">Выйти из аккаунта</button>
+</div>
+</section>
+</div>
+</div>
+<p id="status" role="status"></p>
+<nav aria-label="Аккаунт"><a id="alternate" hidden></a><a href="index.html">На главную</a></nav>
+</main>
+<script type="module" src="account-inline-1.js"></script>
+</body>
+</html>
